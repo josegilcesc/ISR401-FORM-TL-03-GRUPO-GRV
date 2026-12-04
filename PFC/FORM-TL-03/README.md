@@ -39,7 +39,7 @@ El modelo `modelos/casos-de-uso-pvia.mdj` se abre con StarUML.
 | Compilador | `pdflatex` + `bibtex` (TeX Live 2024 o posterior, o MiKTeX) |
 | Archivo principal | `PFC/FORM-TL-03/main.tex` |
 | Bibliografía | `PFC/FORM-TL-03/referencias.bib` con BibTeX, estilo `IEEEtran` |
-| Paquetes | `inputenc`, `fontenc`, `lmodern`, `babel`, `geometry`, `graphicx`, `array`, `longtable`, `xcolor`, `colortbl`, `enumitem`, `fancyhdr`, `url`, `hyperref`; todos vienen en TeX Live completo, en MiKTeX y en Overleaf |
+| Paquetes | `inputenc`, `fontenc`, `lmodern`, `babel`, `geometry`, `graphicx`, `array`, `longtable`, `tabularx`, `xcolor`, `colortbl`, `enumitem`, `fancyhdr`, `url`, `hyperref`; todos vienen en TeX Live completo, en MiKTeX y en Overleaf |
 
 Desde la carpeta del repositorio clonado:
 

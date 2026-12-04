@@ -1,0 +1,275 @@
+﻿% FORM-TL-03 · Especificación formal de casos de uso del sistema PVIA
+% Responsable: Robinson Espinoza Jeanpierre
+% Casos de uso especificados: CU-01, CU-02 y CU-03
+
+Esta sección especifica los casos de uso CU-01, CU-02 y CU-03 de la
+Plataforma de Ventas con Módulo de Recomendación basado en IA (PVIA). Cada
+paso se redacta con la estructura sujeto + verbo y describe la interacción
+entre el actor y el sistema, sin referencias a pantallas, botones, clics ni
+cualquier otro elemento de interfaz gráfica. Los identificadores de actores
+(SH-01, SH-04, SH-05 y EXT-02) y de casos de uso (CU-01 a CU-06) coinciden con
+el catálogo consensuado y con el modelo editable de la herramienta CASE.
+
+% ---------------------------------------------------------------------------
+\subsection{CU-01 · Buscar producto por código, nombre técnico o sinónimo local}
+\label{cu:01}
+
+\noindent\begin{tabularx}{\linewidth}{|p{3.1cm}|X|}
+\hline
+\textbf{Campo} & \textbf{Detalle}\\
+\hline
+Identificador & CU-01\\
+\hline
+Nombre & Buscar producto por código, nombre técnico o sinónimo local\\
+\hline
+Actores & Cajera-vendedora (SH-01) y Vendedor nuevo (SH-04)\\
+\hline
+Descripción & Permite localizar un producto del catálogo a partir del código de
+parte, de su denominación técnica o de un sinónimo vernáculo empleado en el
+mostrador, y deja el producto disponible para la operación de venta.\\
+\hline
+Precondiciones & El actor ha iniciado sesión con un rol habilitado para la
+venta (CU-05). El catálogo de productos se encuentra vigente y sincronizado.
+La tabla de sinonimia vernácula está disponible.\\
+\hline
+Postcondiciones & El producto seleccionado queda identificado por su código de
+parte. La búsqueda queda registrada con actor, fecha, criterio y resultado. El
+inventario no se modifica. Si no hubo coincidencias, queda registro de la
+consulta fallida.\\
+\hline
+Prioridad & Alta\\
+\hline
+Frecuencia & Muy alta; se ejecuta en cada atención de mostrador.\\
+\hline
+\end{tabularx}
+
+\subsubsection*{Flujo principal}
+
+\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*]
+  \item La cajera-vendedora o el vendedor nuevo indica al sistema el criterio de
+        búsqueda: código de parte, denominación técnica o sinónimo local.
+  \item El sistema normaliza el criterio ingresado mediante la conversión a
+        mayúsculas, la supresión de tildes y la aplicación de la tabla de
+        sinonimia vernácula.
+  \item El sistema consulta el catálogo de productos vigente.
+  \item El sistema recupera las coincidencias exactas y aproximadas del criterio.
+  \item El sistema presenta las coincidencias con código de parte, denominación
+        técnica, unidad de medida y existencias disponibles.
+  \item El actor selecciona el producto requerido.
+  \item El sistema confirma la selección y la deja disponible para la operación
+        de venta.
+\end{enumerate}
+
+\subsubsection*{Flujos alternativos}
+
+\begin{description}[leftmargin=2.2cm,style=nextline]
+  \item[A1. Criterio ambiguo.] Si el paso P4 devuelve más de una coincidencia, el
+        sistema las ordena por relevancia y solicita al actor precisar el
+        criterio. El flujo continúa en P6 cuando el actor selecciona un producto.
+  \item[A2. Sinónimo no registrado.] Si el término no figura en la tabla de
+        sinonimia, el sistema aplica una búsqueda aproximada por denominación
+        técnica. Si halla coincidencias, el flujo continúa en P5.
+  \item[A3. Sin coincidencias.] Si no existen resultados, el sistema propone
+        productos de la misma familia. Si el actor confirma que el producto no
+        está disponible, el flujo deriva al caso de uso CU-04 en el punto de
+        extensión \texttt{Agotado}.
+\end{description}
+
+\subsubsection*{Flujos de excepción}
+
+\begin{description}[leftmargin=2.2cm,style=nextline]
+  \item[E1. Catálogo no disponible.] Si el catálogo no responde, el sistema
+        informa la indisponibilidad, conserva el criterio ingresado y no permite
+        continuar hasta restablecer el servicio.
+  \item[E2. Producto sin existencias.] Si la coincidencia registra existencias en
+        cero, el sistema la marca como sin existencias y ofrece la derivación al
+        CU-04; no asume disponibilidad.
+  \item[E3. Usuario sin permisos.] Si el actor no posee el rol habilitado, el
+        sistema deniega la operación y registra el intento conforme a CU-05.
+\end{description}
+
+% ---------------------------------------------------------------------------
+\subsection{CU-02 · Asesorar productos complementarios con validación de stock}
+\label{cu:02}
+
+\noindent\begin{tabularx}{\linewidth}{|p{3.1cm}|X|}
+\hline
+\textbf{Campo} & \textbf{Detalle}\\
+\hline
+Identificador & CU-02\\
+\hline
+Nombre & Asesorar productos complementarios con validación de stock\\
+\hline
+Actores & Vendedor nuevo (SH-04) y Cajera-vendedora (SH-01)\\
+\hline
+Descripción & Permite recomendar complementos técnicamente compatibles con un
+producto previamente seleccionado, verificando existencias en tiempo real y
+manteniendo la decisión final en el actor.\\
+\hline
+Precondiciones & El actor completó CU-01 y seleccionó un producto. Las reglas
+de compatibilidad de carga y voltaje se encuentran vigentes. El servicio de
+existencias está disponible.\\
+\hline
+Postcondiciones & La asesoría queda registrada con los complementos aceptados y
+rechazados. Ningún ítem se sustituye de forma automática. Los complementos
+aceptados se incorporan a la cotización o venta en curso. Si no existe
+disponibilidad, queda registrada la solicitud de pedido programado del CU-04.\\
+\hline
+Prioridad & Alta\\
+\hline
+Frecuencia & Alta; se ejecuta cuando el actor requiere asesoría técnica.\\
+\hline
+Requisito especial & RE-02: el sistema informa y recomienda complementos
+técnicos, pero nunca efectúa la sustitución automática de un ítem sin la
+confirmación explícita del actor.\\
+\hline
+\end{tabularx}
+
+\subsubsection*{Flujo principal}
+
+\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*]
+  \item El vendedor nuevo o la cajera-vendedora solicita asesoría de complementos
+        para el producto seleccionado.
+  \item El sistema identifica la familia, el voltaje, la corriente y el tipo de
+        instalación del producto.
+  \item El sistema aplica las reglas de compatibilidad de carga y voltaje.
+  \item El sistema consulta las existencias en tiempo real.
+  \item El sistema propone los complementos compatibles que registran
+        existencias.
+  \item El sistema expone la justificación técnica de cada complemento propuesto.
+  \item El actor acepta o rechaza cada propuesta.
+  \item El sistema registra la decisión del actor y actualiza la cotización o
+        venta en curso.
+\end{enumerate}
+
+\noindent El sistema no sustituye automáticamente ningún ítem. Toda sustitución
+requiere la confirmación explícita del actor, conforme al requisito RE-02.
+
+\subsubsection*{Flujos alternativos}
+
+\begin{description}[leftmargin=2.2cm,style=nextline]
+  \item[A1. Complemento sin existencias.] Si un complemento compatible no
+        registra existencias, el sistema lo señala y ofrece el registro de una
+        solicitud de pedido programado de 24 a 48 horas mediante CU-04, sin
+        sustituirlo.
+  \item[A2. Rechazo total.] Si el actor rechaza todas las propuestas, el sistema
+        registra el rechazo y permite una nueva búsqueda manual mediante CU-01.
+  \item[A3. Compatibilidad parcial.] Si el complemento es compatible solo bajo
+        condiciones, por ejemplo por capacidad de corriente, el sistema expone la
+        restricción y exige la confirmación explícita del actor antes de
+        incorporarlo.
+\end{description}
+
+\subsubsection*{Flujos de excepción}
+
+\begin{description}[leftmargin=2.2cm,style=nextline]
+  \item[E1. Servicio de existencias no disponible.] Si el servicio de existencias
+        no responde, el sistema informa la situación, no propone complementos con
+        stock no verificado y permite continuar sin asesoría.
+  \item[E2. Ficha técnica incompleta.] Si el producto carece de datos técnicos
+        suficientes, el sistema no infiere los datos faltantes y solicita la
+        confirmación del actor o la consulta de la ficha del proveedor.
+  \item[E3. Sustitución sin confirmación.] Si se intenta sustituir un ítem sin la
+        confirmación explícita del actor, el sistema bloquea la operación y
+        registra el evento conforme a RE-02.
+\end{description}
+
+% ---------------------------------------------------------------------------
+\subsection{CU-03 · Registrar ingreso y cuadre de inventario físico}
+\label{cu:03}
+
+\noindent\begin{tabularx}{\linewidth}{|p{3.1cm}|X|}
+\hline
+\textbf{Campo} & \textbf{Detalle}\\
+\hline
+Identificador & CU-03\\
+\hline
+Nombre & Registrar ingreso y cuadre de inventario físico\\
+\hline
+Actores & Digitador de inventario (SH-05) y Sistema Contable Actual (EXT-02)\\
+\hline
+Descripción & Permite registrar el ingreso de mercadería y el cuadre físico de
+bodega, conciliar la cantidad contada con el kardex y comunicar el movimiento al
+sistema contable.\\
+\hline
+Precondiciones & El actor ha iniciado sesión con el rol de digitador (CU-05).
+El conteo físico de la bodega se encuentra concluido. El catálogo de productos
+está vigente.\\
+\hline
+Postcondiciones & Las existencias quedan actualizadas. El movimiento queda
+registrado con actor, fecha, motivo y diferencia. El Sistema Contable Actual
+(EXT-02) recibe la notificación o el evento queda en cola de reintento. El
+kardex permanece conciliado. No se emiten comprobantes tributarios, por estar
+fuera del alcance del sistema.\\
+\hline
+Prioridad & Alta\\
+\hline
+Frecuencia & Media; se ejecuta por jornada o por cierre de conteo.\\
+\hline
+\end{tabularx}
+
+\subsubsection*{Flujo principal}
+
+\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=*]
+  \item El digitador de inventario inicia el registro de ingreso o de cuadre
+        físico.
+  \item El sistema solicita el código del producto y la cantidad contada.
+  \item El digitador registra la cantidad física y el motivo del movimiento:
+        ingreso, merma o ajuste.
+  \item El sistema contrasta la cantidad registrada con el kardex vigente y
+        calcula la diferencia.
+  \item El sistema presenta la diferencia calculada y solicita confirmación.
+  \item El digitador confirma el movimiento.
+  \item El sistema actualiza las existencias y registra el movimiento con
+        trazabilidad de actor, fecha, motivo y diferencia.
+  \item El sistema notifica de forma asíncrona al Sistema Contable Actual
+        (EXT-02).
+  \item El sistema confirma el registro al digitador.
+\end{enumerate}
+
+\subsubsection*{Flujos alternativos}
+
+\begin{description}[leftmargin=2.2cm,style=nextline]
+  \item[A1. Diferencia superior al umbral.] Si la diferencia supera el umbral
+        configurado, el sistema exige una segunda confirmación y registra la
+        justificación del ajuste.
+  \item[A2. Producto no catalogado.] Si el producto no existe en el catálogo, el
+        sistema rechaza el movimiento y remite al alta de producto; no crea
+        registros temporales.
+  \item[A3. Sistema contable no disponible.] Si el Sistema Contable Actual no
+        responde, el sistema deja el evento en cola de reintento y confirma el
+        registro local; la conciliación se completa cuando el servicio se
+        restablece.
+\end{description}
+
+\subsubsection*{Flujos de excepción}
+
+\begin{description}[leftmargin=2.2cm,style=nextline]
+  \item[E1. Movimiento duplicado.] Si el sistema detecta un movimiento
+        equivalente en la misma jornada, rechaza el registro y presenta el
+        movimiento existente.
+  \item[E2. Cantidad inválida.] Si la cantidad es negativa o no numérica, el
+        sistema rechaza el registro y conserva los datos ya ingresados.
+  \item[E3. Conflicto de concurrencia.] Si el kardex cambia durante el registro,
+        el sistema recalcula la diferencia y solicita una nueva confirmación
+        antes de actualizar las existencias.
+\end{description}
+
+% ---------------------------------------------------------------------------
+\subsection{Trazabilidad de actores, casos de uso y reglas}
+\label{cu:trazabilidad}
+
+\noindent\begin{tabularx}{\linewidth}{|p{1.5cm}|p{3.4cm}|X|p{3.6cm}|}
+\hline
+\textbf{CU} & \textbf{Actores} & \textbf{Regla o restricción} & \textbf{Relaciones UML}\\
+\hline
+CU-01 & SH-01, SH-04 & Búsqueda por sinonimia vernácula; no modifica
+existencias. & Extendido por CU-04; incluye CU-05.\\
+\hline
+CU-02 & SH-04, SH-01 & RE-02: prohibición de sustitución automática sin
+confirmación del actor. & Extendido por CU-04; incluye CU-05.\\
+\hline
+CU-03 & SH-05, EXT-02 & Conciliación con el sistema contable; el sistema no
+emite comprobantes tributarios. & Incluye CU-05.\\
+\hline
+\end{tabularx}

@@ -17,10 +17,20 @@ PFC/FORM-TL-03/
 ├── main.tex            archivo principal del informe
 ├── referencias.bib     referencias en estilo IEEE
 ├── main.pdf            PDF compilado
-└── figuras/            logos de la carátula
+├── secciones/
+│   ├── especificaciones_cu.tex   especificación de tres casos de uso (Robinson)
+│   └── historias_usuario.tex     dos historias de usuario (Vélez)
+├── modelos/
+│   └── casos-de-uso-pvia.mdj     fuente editable del diagrama en StarUML (Gilces)
+└── figuras/
+    ├── casos-de-uso-pvia.png     diagrama de casos de uso exportado desde StarUML
+    ├── logo-uteq.png
+    └── logo-fcc.png
 ```
 
 `main.tex` incluye las secciones del informe con `\InputIfFileExists`. Mientras una sección no está en el repositorio, el PDF muestra «Sección en elaboración» y la compilación no falla.
+
+El modelo `modelos/casos-de-uso-pvia.mdj` se abre con StarUML.
 
 ## Cómo compilar
 

@@ -1,0 +1,69 @@
+% FORM-TL-03 - Historias de usuario del sistema PVIA
+% Responsable: Vélez Vinces Jostin Gustavo
+% Historias equivalentes a CU-01 y CU-03 del diagrama de casos de uso
+
+Esta sección presenta dos historias de usuario equivalentes a dos de los casos de uso especificados: HU-01 corresponde a CU-01 (buscar producto) y HU-02 a CU-03 (sugerir complementos y equivalencias). Cada historia sigue la forma \emph{Como} [rol], \emph{quiero} [funcionalidad], \emph{para} [beneficio], y sus criterios de aceptación usan la estructura \emph{Dado} (situación inicial), \emph{Cuando} (acción) y \emph{Entonces} (resultado que se puede comprobar).
+
+Los roles, los ejemplos y las reglas salen de las entrevistas de la Entrega 1 del PFC de la PVIA (ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02 y ACTA-ELI-ADM-01) y de su alcance (AL-2, AL-4 y AL-5) y restricciones (RE-02). La Tabla~\ref{tab:hu-trazabilidad} resume la relación entre cada historia, su caso de uso y su fuente.
+
+\begin{table}[ht]
+\centering
+\caption{Equivalencia entre historias de usuario y casos de uso.}
+\label{tab:hu-trazabilidad}
+\begin{tabular}{|L{1.3cm}|L{4.2cm}|L{3.4cm}|L{5.4cm}|}
+\hline
+\rowcolor{cabecera}\textbf{HU} & \textbf{Caso de uso equivalente} & \textbf{Actor} & \textbf{Fuente en la E1 de la PVIA}\\ \hline
+HU-01 & CU-01: Buscar producto (código, nombre técnico o sinónimo) & Vendedor nuevo (SH-04) & ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02, AL-2\\ \hline
+HU-02 & CU-03: Sugerir complementos y equivalencias (sin sustituir, RE-02) & Cajera-vendedora (SH-01) & ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02, ACTA-ELI-ADM-01, AL-4, AL-5, RE-02\\ \hline
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsection{HU-01: Buscar un producto por el nombre que usa el cliente}
+\label{hu:01}
+
+El vendedor nuevo no es de Quevedo y no conoce los nombres locales de los materiales, por lo que hoy tarda de cinco a diez minutos revisando catálogos de marcas para responder una consulta técnica (ACTA-ELI-CAJ-02). Los clientes piden, por ejemplo, un \emph{automático}, que puede ser un presostato, un contactor o un relé; una \emph{vela}, que es un seccionador; o una \emph{bomba bala}, que es una bomba sumergible (ACTA-ELI-CAJ-01).
+
+\begin{center}
+\begin{tabular}{|L{2.6cm}|L{12.2cm}|}
+\hline
+\rowcolor{cabecera}\multicolumn{2}{|l|}{\textbf{HU-01 (equivalente a CU-01)}}\\ \hline
+\textbf{Como} & vendedor nuevo (SH-04),\\ \hline
+\textbf{quiero} & encontrar un producto por su código, por su nombre técnico o por el nombre local con que lo pide el cliente,\\ \hline
+\textbf{para} & responder la consulta en el mostrador sin revisar los catálogos de las marcas.\\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Criterios de aceptación}
+\begin{enumerate}[label=\textbf{CA-01.\arabic*}, leftmargin=*]
+	\item \textbf{Nombre local con un solo producto.} \emph{Dado} que el catálogo registra \emph{vela} como nombre local del seccionador, \emph{cuando} el vendedor busca \emph{vela}, \emph{entonces} el sistema presenta el seccionador con su código, sus atributos técnicos y sus existencias.
+	\item \textbf{Nombre local ambiguo.} \emph{Dado} que \emph{automático} está registrado como nombre local del presostato, del contactor y del relé, \emph{cuando} el vendedor busca \emph{automático}, \emph{entonces} el sistema presenta los tres productos con sus características y no elige uno por el vendedor.
+	\item \textbf{Búsqueda por código.} \emph{Dado} que un producto está registrado con un código, \emph{cuando} el vendedor busca ese código, \emph{entonces} el sistema presenta ese producto.
+	\item \textbf{Término sin coincidencias.} \emph{Dado} que un término no está registrado como código, nombre técnico ni nombre local, \emph{cuando} el vendedor lo busca, \emph{entonces} el sistema informa que no encontró coincidencias y no presenta un producto distinto como si fuera el buscado.
+	\item \textbf{Producto agotado.} \emph{Dado} que el producto encontrado tiene cero existencias, \emph{cuando} el sistema lo presenta, \emph{entonces} lo identifica como agotado.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\subsection{HU-02: Recibir sugerencias de complementos sin perder la decisión}
+\label{hu:02}
+
+Algunos clientes regresan al local porque olvidaron un complemento de su compra (ACTA-ELI-CAJ-02); por ejemplo, al vender una bomba se ofrecen los filtros (AL-4). La cajera con experiencia y el propietario aceptan que el sistema sugiera complementos, pero rechazan que recomiende o cambie un producto por un sustituto, porque un error puede dañar el equipo del cliente, y prefieren conseguir el producto exacto en 24 a 48 horas (ACTA-ELI-CAJ-01, ACTA-ELI-ADM-01, RE-02).
+
+\begin{center}
+\begin{tabular}{|L{2.6cm}|L{12.2cm}|}
+\hline
+\rowcolor{cabecera}\multicolumn{2}{|l|}{\textbf{HU-02 (equivalente a CU-03)}}\\ \hline
+\textbf{Como} & cajera-vendedora (SH-01),\\ \hline
+\textbf{quiero} & que el sistema me sugiera los complementos habituales del producto que estoy vendiendo, con sus existencias, y decidir yo cuáles ofrecer,\\ \hline
+\textbf{para} & que el cliente no tenga que regresar por un complemento olvidado, sin arriesgar que se le venda un producto que no pidió.\\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Criterios de aceptación}
+\begin{enumerate}[label=\textbf{CA-02.\arabic*}, leftmargin=*]
+	\item \textbf{Sugerencia de complementos.} \emph{Dado} que en la venta en curso se registra una bomba y el catálogo tiene los filtros como su complemento habitual, \emph{cuando} la cajera registra la bomba, \emph{entonces} el sistema sugiere los filtros e indica sus existencias.
+	\item \textbf{La cajera decide.} \emph{Dado} que el sistema sugirió un complemento, \emph{cuando} la cajera lo acepta, \emph{entonces} el sistema lo agrega a la venta; \emph{cuando} lo descarta, \emph{entonces} la venta queda igual.
+	\item \textbf{Complemento agotado.} \emph{Dado} que un complemento sugerido tiene cero existencias, \emph{cuando} el sistema lo sugiere, \emph{entonces} lo identifica como agotado y ofrece registrar el pedido en 24 a 48 horas (CU-04).
+	\item \textbf{Equivalentes solo como información.} \emph{Dado} que el producto que pide el cliente está agotado y existen productos con características técnicas equivalentes, \emph{cuando} el sistema los presenta, \emph{entonces} los muestra solo como información y no reemplaza el producto de la venta sin la confirmación de la cajera (RE-02).
+	\item \textbf{Sin datos personales hacia la IA.} \emph{Dado} que el sistema consulta al servicio externo de inteligencia artificial (EXT-01) para preparar una sugerencia, \emph{cuando} envía la consulta, \emph{entonces} esta contiene solo datos del catálogo y ningún dato personal del cliente.
+\end{enumerate}

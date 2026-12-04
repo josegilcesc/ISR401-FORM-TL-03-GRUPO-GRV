@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.2cm,right=2.2cm,headsep=0.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\arraystretch}{1.12}
+\graphicspath{{figuras/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\definecolor{cabecera}{RGB}{220,232,222}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small FORM-TL-03 -- Casos de uso del sistema PVIA}
+\fancyhead[R]{\small ISR-401 -- Grupo GRV}
+\fancyfoot[C]{\small \thepage}
+
+% Incluye una sección si su archivo ya existe en secciones/.
+% Mientras el integrante responsable no la suba, aparece como pendiente.
+\newcommand{\seccion}[1]{%
+  \InputIfFileExists{secciones/#1.tex}{}{\textit{Sección en elaboración.}}}
+
+\begin{document}
+
+% ------------------------------------------------------------------
+% Carátula
+% ------------------------------------------------------------------
+\begin{titlepage}
+	\centering
+	\begin{minipage}[c]{0.22\textwidth}\centering
+		\includegraphics[height=3.4cm]{logo-uteq.png}
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.52\textwidth}\centering
+		{\large\bfseries UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[6pt]
+		Facultad de Ciencias de la Computación\\
+		Carrera de Software
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.22\textwidth}\centering
+		\includegraphics[height=3.4cm]{logo-fcc.png}
+	\end{minipage}
+
+	\vspace*{\fill}
+	{\large Asignatura: Ingeniería de Requerimientos (ISR-401)}\\[18pt]
+	{\LARGE\bfseries Taller de casos de uso del PFC\\[6pt] en herramienta CASE}\\[10pt]
+	{\large FORM-TL-03}\\[14pt]
+	{\large Sistema PVIA: Plataforma de Ventas con Módulo de Recomendación\\ para establecimientos de suministros eléctricos de Quevedo}
+	\vspace*{\fill}
+
+	{\large\bfseries Integrantes (Grupo GRV)}\\[6pt]
+	Gilces Carranza José Ignacio\\
+	Robinson Espinoza Jeanpierre\\
+	Vélez Vinces Jostin Gustavo
+	\vspace*{\fill}
+
+	\begin{tabular}{rl}
+		\textbf{Docente:} & Ing. Gleiston Cicerón Guerrero Ulloa, PhD\\
+		\textbf{Paralelo:} & B\\
+		\textbf{Fecha de entrega:} & 5 de diciembre de 2026\\
+	\end{tabular}
+
+	\vspace{1cm}
+	{\large Quevedo -- Ecuador}\\
+	{\large Periodo académico 2026--2027}
+\end{titlepage}
+
+% ------------------------------------------------------------------
+\section{Introducción}
+% ------------------------------------------------------------------
+Este informe presenta el modelo de casos de uso del sistema PVIA, proyecto de fin de curso del grupo. Un caso de uso describe una interacción entre un actor y el sistema que le entrega un resultado de valor; el diagrama muestra los actores, el límite del sistema y las relaciones entre los casos, y la especificación textual detalla cada escenario paso a paso~\cite{pohl2025,omg2017}.
+
+El modelo de casos de uso se elabora en la herramienta CASE StarUML. El informe se organiza así:
+\begin{itemize}
+	\item Sección~\ref{sec:modelo}: diagrama de casos de uso, actores, límite del sistema y relaciones de inclusión y extensión.
+	\item Sección~\ref{sec:especificaciones}: especificación completa de tres casos de uso.
+	\item Sección~\ref{sec:historias}: historias de usuario equivalentes a dos de esos casos.
+\end{itemize}
+
+En el repositorio no se publican datos personales de las personas del establecimiento, conforme a la Ley Orgánica de Protección de Datos Personales~\cite{lopdp2021}.
+
+% ------------------------------------------------------------------
+\section{Modelo de casos de uso}\label{sec:modelo}
+% ------------------------------------------------------------------
+\seccion{modelo_uml}
+
+% ------------------------------------------------------------------
+\section{Especificación de casos de uso}\label{sec:especificaciones}
+% ------------------------------------------------------------------
+\seccion{especificaciones_cu}
+
+% ------------------------------------------------------------------
+\section{Historias de usuario}\label{sec:historias}
+% ------------------------------------------------------------------
+\seccion{historias_usuario}
+
+% ------------------------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}

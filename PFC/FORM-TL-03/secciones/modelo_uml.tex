@@ -1,39 +1,33 @@
 % Requiere en el preámbulo: \usepackage{booktabs}, \usepackage{tabularx}, \usepackage{graphicx}
-\section{Descripción técnica del modelo de casos de uso (OMG UML 2.5.1)}\label{sec:uml-casos-uso}
+\subsection{Descripción técnica del modelo de casos de uso (OMG UML 2.5.1)}\label{subsec:uml-casos-uso}
 
-El modelo de casos de uso de la \textbf{Plataforma de Ventas con Módulo de Recomendación basado en Inteligencia Artificial (PVIA)} se especifica conforme a la norma \textbf{OMG UML 2.5.1}, tomando como base el alcance acordado (\texttt{AL-1} a \texttt{AL-8}), las restricciones del proyecto (\texttt{RE-01} a \texttt{RE-06}) y la delimitación del contexto del PFC[cite: 47, 50].
+El modelo de casos de uso de la \textbf{Plataforma de Ventas con Módulo de Recomendación basado en Inteligencia Artificial (PVIA)} se especifica conforme a la norma \textbf{OMG UML 2.5.1}, tomando como base el alcance acordado (\texttt{AL-1} a \texttt{AL-8}), las restricciones del proyecto (\texttt{RE-01} a \texttt{RE-06}) y la delimitación del contexto de la entrega 1 del PFC[cite: 49, 50, 55].
 
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=\textwidth]{figuras/casos-de-uso-pvia.png}
-	\caption{Diagrama de casos de uso del sistema PVIA conforme a OMG UML 2.5.1.}
-	\label{fig:diagrama-casos-uso}
-\end{figure}
+\subsubsection{Frontera del sistema y actores}
 
-\subsection{Frontera del sistema y actores}
-
-La frontera del sistema (\emph{system boundary} / \emph{use case subject}) separa los comportamientos internos de la \textbf{PVIA} respecto de los actores externos con los que interactúa[cite: 46, 47, 50]. Quedan excluidas las capacidades fuera del alcance (\texttt{FA-1} a \texttt{FA-5}) y se mantiene en \emph{stand by} la emisión directa de comprobantes electrónicos ante el SRI (\texttt{EXT-03}) hasta la validación con el propietario[cite: 47].
+La frontera del sistema (\emph{system boundary} / \emph{use case subject}) separa los comportamientos internos de \textbf{PVIA} respecto de los actores externos con los que interactúa[cite: 49, 50]. Quedan excluidas las capacidades fuera del alcance (\texttt{FA-1} a \texttt{FA-5}) y se mantiene en \emph{stand by} la emisión directa de comprobantes electrónicos ante el SRI (\texttt{EXT-03}) hasta la validación con el propietario[cite: 50, 55].
 
 \begin{itemize}
-	\item \textbf{Actores primarios (usuarios en mostrador y gestión):} \emph{Cajera-vendedora} (\texttt{SH-01}), \emph{Vendedor nuevo} (\texttt{SH-04}), \emph{Digitador de inventario} (\texttt{SH-05}) y \emph{Gerente / Administradora} (\texttt{SH-02}), con anonimización de participantes y cumplimiento de la LOPDP (\texttt{RE-03})[cite: 46, 47, 50].
-	\item \textbf{Actores secundarios / entidades externas:} \emph{Servicio de inferencia de IA} (\texttt{EXT-01}), empleado como apoyo explicable sin sustituir automáticamente la decisión del vendedor (\texttt{RE-02}), y \emph{Sistema contable actual} (\texttt{EXT-02}), con el cual se coordina la operación comercial y la conciliación de inventario sin duplicar fuentes de verdad[cite: 46, 47].
+	\item \textbf{Actores primarios (usuarios en mostrador y gestión):} \emph{Cajera-vendedora} (\texttt{SH-01}), \emph{Vendedor nuevo} (\texttt{SH-04}), \emph{Digitador de inventario} (\texttt{SH-05}) y \emph{Gerente / Administradora} (\texttt{SH-02}), con anonimización de participantes y cumplimiento de la LOPDP (\texttt{RE-03})[cite: 50, 55].
+	\item \textbf{Actores secundarios / entidades externas:} \emph{Servicio inferencia IA} (\texttt{EXT-01}), empleado como apoyo explicable sin sustituir automáticamente la decisión del vendedor (\texttt{RE-02}), y \emph{Sistema contable actual} (\texttt{EXT-02}), con el cual se coordina la operación comercial y la conciliación de inventario sin duplicar fuentes de verdad[cite: 50, 55].
 \end{itemize}
 
-\subsection{Relaciones semánticas formales: \texttt{<<include>>} hacia \texttt{CU-05} y \texttt{<<extend>>} hacia \texttt{CU-04}}
+\subsubsection{Relaciones semánticas formales: \texttt{<<include>>} y \texttt{<<extend>>} (UML 2.5.1)}
 
-En \textbf{OMG UML 2.5.1}, la relación \texttt{<<include>>} expresa que el comportamiento del caso de uso incluido se incorpora de manera obligatoria e incondicional dentro de la ejecución del caso base. Por su parte, la relación \texttt{<<extend>>} modela una derivación condicional desde un caso extensor hacia un caso base en un punto de extensión (\emph{extension point}) explícito, cuando se satisface una condición de guarda.
+En \textbf{OMG UML 2.5.1}, la relación \texttt{<<include>>} expresa que el comportamiento del caso de uso incluido se incorpora de manera obligatoria e incondicional dentro de la ejecución del caso base. Por su parte, la relación \texttt{<<extend>>} modela una derivación condicional desde un caso extensor hacia un caso base en un punto de extensión explícito, cuando se satisface una condición de guarda.
 
 \begin{table}[htbp]
 	\centering
-	\caption{Modelado formal de relaciones \texttt{<<include>>} y \texttt{<<extend>>} en PVIA (UML 2.5.1).}
+	\caption{Relaciones semánticas formales en el diagrama \texttt{casos-de-uso-pvia.png} (UML 2.5.1).}
 	\label{tab:relaciones-formales-uml}
 	\small
-	\begin{tabularx}{\textwidth}{@{}p{2.1cm}p{3.0cm}p{3.3cm}X@{}}
+	\begin{tabularx}{\textwidth}{@{}p{1.9cm}p{3.2cm}p{3.4cm}X@{}}
 		\toprule
 		\textbf{Relación} & \textbf{Origen $\rightarrow$ Destino} & \textbf{Condición / Punto de extensión} & \textbf{Justificación técnica (OMG UML 2.5.1)} \\
 		\midrule
-		\texttt{<<include>>} & [Casos base operativos] $\rightarrow$ \texttt{CU-05} & Inclusión obligatoria e incondicional al ejecutar el caso base & Centraliza la verificación obligatoria de autenticación/control previo en \texttt{CU-05} para los casos base que lo requieren, evitando repetir esa secuencia en cada especificación. \\
-		\texttt{<<extend>>} & [Caso extensor por quiebre de stock] $\rightarrow$ \texttt{CU-04} & \textbf{Punto de extensión:} \emph{Quiebre de stock} [\emph{condición}: sin existencia disponible] & Deriva el flujo de forma condicional únicamente cuando ocurre quiebre de stock, manteniendo la decisión final en el vendedor y la opción de gestión sin sustitución automática (\texttt{RE-02})[cite: 47]. \\
+		\texttt{<<include>>} & \texttt{CU-01}, \texttt{CU-02}, \texttt{CU-05}, \texttt{CU-06} $\rightarrow$ \texttt{CU-07} & Ejecución obligatoria al transitar por cada caso base & Centraliza la validación de sesión y permisos por rol (\texttt{CU-07}) requerida en búsqueda, registro de venta/proforma, ingreso/cuadre de inventario y reportes, evitando duplicar esa verificación[cite: 50]. \\
+		\texttt{<<extend>>} & \texttt{CU-04} $\rightarrow$ \texttt{CU-02} & \textbf{Punto de extensión:} \emph{Artículo agotado} & Deriva condicionalmente a la consulta de pedido en 24--48 horas (\texttt{CU-04}) cuando el producto requerido en la venta/proforma no tiene stock, preservando la regla \texttt{RE-02}[cite: 50, 55]. \\
+		\texttt{<<extend>>} & \texttt{CU-03} $\rightarrow$ \texttt{CU-02} & \textbf{Punto de extensión:} \emph{Asesoría / complementos} & Incorpora de forma condicional la sugerencia de complementos y equivalencias (\texttt{CU-03}) durante la venta/proforma, sin sustituir automáticamente la decisión del vendedor (\texttt{RE-02})[cite: 50, 55]. \\
 		\bottomrule
 	\end{tabularx}
 \end{table}

@@ -1,6 +1,6 @@
 # FORM-TL-03 · Taller de casos de uso del PFC en herramienta CASE
 
-Actividad formativa de Ingeniería de Requerimientos (ISR-401), paralelo B, UTEQ.
+Actividad formativa de Ingeniería de Requerimientos (ISR-401), , paralelo B, UTEQ.
 Sistema modelado: **PVIA**, plataforma de ventas con módulo de recomendación para establecimientos de suministros eléctricos de Quevedo.
 
 Grupo GRV:
@@ -18,7 +18,8 @@ PFC/FORM-TL-03/
 ├── referencias.bib     referencias en estilo IEEE
 ├── main.pdf            PDF compilado
 ├── secciones/
-│   ├── especificaciones_cu.tex   especificación de tres casos de uso (Robinson)
+│   ├── modelo_uml.tex            descripción del modelo UML: actores y relaciones (Gilces)
+│   ├── especificaciones_cu.tex   especificación de CU-01, CU-03 y CU-05 (Robinson)
 │   └── historias_usuario.tex     dos historias de usuario (Vélez)
 ├── modelos/
 │   └── casos-de-uso-pvia.mdj     fuente editable del diagrama en StarUML (Gilces)
@@ -39,7 +40,7 @@ El modelo `modelos/casos-de-uso-pvia.mdj` se abre con StarUML.
 | Compilador | `pdflatex` + `bibtex` (TeX Live 2024 o posterior, o MiKTeX) |
 | Archivo principal | `PFC/FORM-TL-03/main.tex` |
 | Bibliografía | `PFC/FORM-TL-03/referencias.bib` con BibTeX, estilo `IEEEtran` |
-| Paquetes | `inputenc`, `fontenc`, `lmodern`, `babel`, `geometry`, `graphicx`, `array`, `longtable`, `tabularx`, `xcolor`, `colortbl`, `enumitem`, `fancyhdr`, `url`, `hyperref`; todos vienen en TeX Live completo, en MiKTeX y en Overleaf |
+| Paquetes | `inputenc`, `fontenc`, `lmodern`, `babel`, `geometry`, `graphicx`, `array`, `longtable`, `tabularx`, `booktabs`, `xcolor`, `colortbl`, `enumitem`, `fancyhdr`, `url`, `hyperref`; todos vienen en TeX Live completo, en MiKTeX y en Overleaf |
 
 Desde la carpeta del repositorio clonado:
 
